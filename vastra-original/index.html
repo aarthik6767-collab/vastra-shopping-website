@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vastra – Fashion Store</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#faf9fb;--sf:#fff;--ink:#1c1b2e;--mute:#6b6a7e;--line:#e4e2ea;--pri:#2a2f6b;--onpri:#fff;--acc:#d6336c;--ok:#1b7a4b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13121f;--sf:#1d1c2e;--ink:#f1f0f8;--mute:#a3a1b8;--line:#33314a;--pri:#8e95ff;--onpri:#13121f;--acc:#ff6b9a;--ok:#4fd08a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13121f;--sf:#1d1c2e;--ink:#f1f0f8;--mute:#a3a1b8;--line:#33314a;--pri:#8e95ff;--onpri:#13121f;--acc:#ff6b9a;--ok:#4fd08a;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.promo{background:var(--acc);color:#fff;text-align:center;padding:7px 12px;font-size:.88rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--sf);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:1.5rem;letter-spacing:-.03em;color:var(--pri)}
+.search{flex:1;min-width:0;max-width:420px;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px}
+.cartbtn{margin-left:auto;background:var(--pri);color:var(--onpri);border:0;border-radius:999px;padding:9px 16px;font-weight:600;white-space:nowrap}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.hero{padding:34px 0 18px}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.03;margin:0 0 8px;font-weight:800;letter-spacing:-.03em;max-width:15ch}
+.hero p{margin:0;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0 16px}
+.chip{border:1.5px solid var(--line);background:var(--sf);border-radius:999px;padding:7px 15px}
+.chip[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+.bar select{margin-left:auto;border:1.5px solid var(--line);background:var(--sf);border-radius:8px;padding:7px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;padding-bottom:48px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0}
+.pic{aspect-ratio:4/5;display:grid;place-items:center;font-size:4.2rem;position:relative}
+.off{position:absolute;top:10px;left:10px;background:var(--acc);color:#fff;font-size:.78rem;font-weight:600;border-radius:6px;padding:2px 8px}
+.ci{padding:12px;display:flex;flex-direction:column;gap:2px}
+.ci b{font-size:.98rem}.ci small{color:var(--mute)}
+.pr{display:flex;gap:8px;align-items:baseline;margin-top:4px}
+.pr strong{font-size:1.05rem}.pr s{color:var(--mute);font-size:.88rem}
+.empty{grid-column:1/-1;color:var(--mute);padding:30px 0}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9;display:none}
+.scrim.open{display:block}
+.panel{position:fixed;z-index:10;background:var(--sf);color:var(--ink);display:none;overflow:auto}
+.panel.open{display:block}
+.drawer{top:0;right:0;bottom:0;width:min(420px,100%);border-left:1px solid var(--line);padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.modal{top:50%;left:50%;transform:translate(-50%,-50%);width:min(780px,94vw);max-height:90vh;border-radius:16px;padding:22px}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.hd h2{margin:0;font-size:1.3rem}
+.x{background:none;border:0;font-size:1.6rem}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:640px){.pd{grid-template-columns:1fr}.cols{grid-template-columns:1fr!important}}
+.pd .pic{border-radius:12px;font-size:7rem}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.sz{min-width:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px}
+.sz[aria-pressed="true"]{border-color:var(--pri);background:var(--pri);color:var(--onpri)}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)}
+.sw[aria-pressed="true"]{outline:3px solid var(--pri);outline-offset:2px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:13px 18px;font-weight:800;width:100%}
+.btn.alt{background:var(--pri);color:var(--onpri)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.err{color:var(--acc);font-size:.88rem;min-height:1.2em}
+.ln{display:grid;grid-template-columns:64px 1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.ln .pic{aspect-ratio:1;font-size:1.8rem;border-radius:8px}
+.q{display:flex;align-items:center;gap:8px;margin-top:4px}
+.q button{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+.sum div{display:flex;justify-content:space-between;padding:4px 0}
+.sum .t{font-weight:800;font-size:1.15rem;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+label{display:block;font-size:.88rem;color:var(--mute);margin-top:10px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 11px;margin-top:3px}
+input.bad,textarea.bad{border-color:var(--acc)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.pay label{display:flex;gap:8px;align-items:center;margin:0;color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:9px 11px}
+.pay input{width:auto;margin:0}
+.done{text-align:center;padding:10px 0}
+.done .tick{font-size:3rem;color:var(--ok)}
+.box{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}
+</style>
+</head>
+<body>
+<div class="promo">Free delivery above ₹999 · Cash on delivery available</div>
+<header>
+  <span class="logo">Vastra</span>
+  <input class="search" id="q" type="search" placeholder="Search kurtas, jeans, sneakers" aria-label="Search products">
+  <button class="cartbtn" id="openCart">Bag (<span id="count">0</span>)</button>
+</header>
+<div class="wrap">
+  <section class="hero"><h1>Everyday fashion, made for Chennai weather.</h1><p>Cotton kurtas, sarees, denim and footwear. Delivered in 3 to 5 days.</p></section>
+  <div class="bar" id="bar"></div>
+  <main class="grid" id="grid"></main>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="panel drawer" id="cart" aria-label="Shopping bag"></aside>
+<div class="panel modal" id="modal" role="dialog" aria-modal="true"></div>
+
+<script>
+const P=[
+{id:1,n:"Cotton Anarkali Kurta",c:"Women",p:899,m:1599,r:4.4,e:"👗",bg:"#f4c6d7",z:["S","M","L","XL"],k:["#c2185b","#1565c0","#2e7d32"],d:"Breathable 100% cotton with a flared cut and three-quarter sleeves."},
+{id:2,n:"Kanchipuram Silk Saree",c:"Women",p:3499,m:5999,r:4.7,e:"🥻",bg:"#e8c9f2",z:["Free"],k:["#6a1b9a","#b71c1c","#f9a825"],d:"Handwoven-style silk blend with zari border and a matching blouse piece."},
+{id:3,n:"Floral Midi Dress",c:"Women",p:1299,m:2199,r:4.2,e:"👗",bg:"#cfe8f7",z:["XS","S","M","L"],k:["#0277bd","#ad1457"],d:"Lightweight rayon, side pockets and a comfortable A-line fit."},
+{id:4,n:"Straight Fit Palazzo",c:"Women",p:549,m:999,r:4.1,e:"👖",bg:"#d8e9cf",z:["S","M","L","XL","XXL"],k:["#212121","#6d4c41","#00695c"],d:"Soft viscose palazzo with an elastic waist for all-day wear."},
+{id:5,n:"Linen Casual Shirt",c:"Men",p:999,m:1799,r:4.3,e:"👔",bg:"#cde4ea",z:["S","M","L","XL"],k:["#455a64","#8d6e63","#1a237e"],d:"Relaxed linen blend shirt. Stays cool in humid weather."},
+{id:6,n:"Slim Fit Denim Jeans",c:"Men",p:1499,m:2499,r:4.5,e:"👖",bg:"#c5d0f0",z:["28","30","32","34","36"],k:["#1a237e","#263238"],d:"Stretch denim with a slim taper and five-pocket styling."},
+{id:7,n:"Festive Silk Kurta Set",c:"Men",p:1899,m:3299,r:4.6,e:"🧥",bg:"#f6e3b4",z:["M","L","XL","XXL"],k:["#f9a825","#b71c1c","#1b5e20"],d:"Kurta and pyjama set with subtle embroidery on the collar."},
+{id:8,n:"Quilted Bomber Jacket",c:"Men",p:2199,m:3999,r:4.2,e:"🧥",bg:"#d9d4cc",z:["M","L","XL"],k:["#37474f","#33691e"],d:"Light padding, ribbed cuffs and a zip pocket. Good for AC rooms and hill trips."},
+{id:9,n:"Canvas Sneakers",c:"Footwear",p:1199,m:1999,r:4.4,e:"👟",bg:"#f4d3c4",z:["6","7","8","9","10"],k:["#fafafa","#212121","#c62828"],d:"Cushioned insole, rubber sole and breathable canvas upper."},
+{id:10,n:"Kolhapuri Sandals",c:"Footwear",p:699,m:1199,r:4.0,e:"🩴",bg:"#e9d5b5",z:["5","6","7","8","9"],k:["#8d6e63","#212121"],d:"Handcrafted leather-look sandals with a flexible sole."},
+{id:11,n:"Everyday Tote Bag",c:"Accessories",p:799,m:1399,r:4.3,e:"👜",bg:"#e3c9d6",z:["One size"],k:["#4e342e","#880e4f","#263238"],d:"Roomy tote with an inner zip pocket. Fits a 14 inch laptop."},
+{id:12,n:"Polarised Sunglasses",c:"Accessories",p:599,m:1299,r:4.1,e:"🕶️",bg:"#cfd8dc",z:["One size"],k:["#212121","#5d4037"],d:"UV400 protection with a lightweight frame."}
+];
+const cats=["All",...new Set(P.map(x=>x.c))];
+const $=i=>document.getElementById(i),inr=n=>"₹"+n.toLocaleString("en-IN");
+let cat="All",cart=[],sel={sz:null,k:0};
+const off=p=>Math.round((1-p.p/p.m)*100);
+const pic=(p,x="")=>`<div class="pic" style="background:${p.bg}" aria-hidden="true">${p.e}${x}</div>`;
+
+function list(){
+ const t=$("q").value.trim().toLowerCase(),s=$("sort")?$("sort").value:"rec";
+ let a=P.filter(x=>(cat==="All"||x.c===cat)&&x.n.toLowerCase().includes(t));
+ if(s==="lo")a.sort((x,y)=>x.p-y.p);if(s==="hi")a.sort((x,y)=>y.p-x.p);if(s==="rt")a.sort((x,y)=>y.r-x.r);
+ $("grid").innerHTML=a.length?a.map(x=>`<button class="card" data-p="${x.id}">${pic(x,`<span class="off">${off(x)}% off</span>`)}<div class="ci"><b>${x.n}</b><small>★ ${x.r} · ${x.c}</small><div class="pr"><strong>${inr(x.p)}</strong><s>${inr(x.m)}</s></div></div></button>`).join(""):`<p class="empty">No products match your search. Try another word or clear the filter.</p>`;
+}
+function bar(){
+ const s=$("sort")?$("sort").value:"rec";
+ $("bar").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("")+`<select id="sort" aria-label="Sort products"><option value="rec">Sort: Recommended</option><option value="lo">Price: Low to high</option><option value="hi">Price: High to low</option><option value="rt">Rating</option></select>`;
+ $("sort").value=s;$("sort").onchange=list;
+}
+function open(el){$("scrim").classList.add("open");el.classList.add("open")}
+function closeAll(){document.querySelectorAll(".panel,.scrim").forEach(e=>e.classList.remove("open"))}
+
+function detail(id){
+ const p=P.find(x=>x.id===id);sel={sz:p.z.length===1?p.z[0]:null,k:0,id};
+ $("modal").innerHTML=`<div class="hd"><h2>${p.n}</h2><button class="x" data-close aria-label="Close">&times;</button></div>
+ <div class="pd">${pic(p)}<div><div class="pr"><strong style="font-size:1.4rem">${inr(p.p)}</strong><s>${inr(p.m)}</s><span style="color:var(--ok);font-weight:600">${off(p)}% off</span></div>
+ <small style="color:var(--mute)">★ ${p.r} · Inclusive of all taxes</small><p>${p.d}</p>
+ <b>Colour</b><div class="opt">${p.k.map((k,i)=>`<button class="sw" data-k="${i}" style="background:${k}" aria-pressed="${i===0}" aria-label="Colour ${i+1}"></button>`).join("")}</div>
+ <b>Size</b><div class="opt">${p.z.map(z=>`<button class="sz" data-z="${z}" aria-pressed="${p.z.length===1}">${z}</button>`).join("")}</div>
+ <div class="err" id="perr"></div><button class="btn" data-add>Add to bag</button>
+ <small style="display:block;margin-top:10px;color:var(--mute)">Easy 7-day returns. Delivery in 3 to 5 days.</small></div></div>`;
+ open($("modal"));
+}
+function addToCart(){
+ if(!sel.sz){$("perr").textContent="Select a size to continue.";return}
+ const f=cart.find(i=>i.id===sel.id&&i.sz===sel.sz&&i.k===sel.k);
+ f?f.q++:cart.push({id:sel.id,sz:sel.sz,k:sel.k,q:1});
+ $("modal").classList.remove("open");renderCart();open($("cart"));
+}
+const totals=()=>{const sub=cart.reduce((s,i)=>s+P.find(x=>x.id===i.id).p*i.q,0);const ship=sub===0||sub>=999?0:59;return{sub,ship,tot:sub+ship}};
+function renderCart(){
+ const t=totals();$("count").textContent=cart.reduce((s,i)=>s+i.q,0);
+ $("cart").innerHTML=`<div class="hd"><h2>Your bag</h2><button class="x" data-close aria-label="Close bag">&times;</button></div>
+ ${cart.length?cart.map((i,ix)=>{const p=P.find(x=>x.id===i.id);return `<div class="ln">${pic(p)}<div><b>${p.n}</b><br><small style="color:var(--mute)">Size ${i.sz} · <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${p.k[i.k]}"></span></small><div class="q"><button data-q="${ix}" data-d="-1" aria-label="Remove one">−</button>${i.q}<button data-q="${ix}" data-d="1" aria-label="Add one">+</button></div></div><b>${inr(p.p*i.q)}</b></div>`}).join("")
+ :`<p style="color:var(--mute)">Your bag is empty. Pick something you like from the shop.</p>`}
+ <div class="sum" style="margin:14px 0"><div><span>Subtotal</span><span>${inr(t.sub)}</span></div><div><span>Delivery</span><span>${t.ship?inr(t.ship):"Free"}</span></div><div class="t"><span>Total</span><span>${inr(t.tot)}</span></div></div>
+ ${t.sub&&t.sub<999?`<small style="color:var(--mute)">Add ${inr(999-t.sub)} more for free delivery.</small>`:""}
+ <button class="btn alt" data-checkout ${cart.length?"":"disabled"} style="margin-top:10px">Proceed to checkout</button>`;
+}
+function checkout(){
+ const t=totals();
+ $("cart").classList.remove("open");
+ $("modal").innerHTML=`<div class="hd"><h2>Checkout</h2><button class="x" data-close aria-label="Close">&times;</button></div>
+ <div class="cols"><div id="f">
+ <b>Delivery address</b>
+ <label>Full name<input id="nm" autocomplete="name"></label>
+ <div class="two"><label>Mobile number<input id="ph" inputmode="numeric" maxlength="10" placeholder="10 digits" autocomplete="tel"></label><label>Email (optional)<input id="em" type="email" autocomplete="email"></label></div>
+ <label>House no., street, area<textarea id="ad" rows="2" autocomplete="street-address"></textarea></label>
+ <div class="two"><label>City<input id="ct" value="Chennai"></label><label>Pincode<input id="pn" inputmode="numeric" maxlength="6" placeholder="6 digits"></label></div>
+ <label>State<select id="st"><option>Tamil Nadu</option><option>Karnataka</option><option>Kerala</option><option>Andhra Pradesh</option><option>Telangana</option><option>Maharashtra</option><option>Delhi</option></select></label>
+ <b style="display:block;margin-top:16px">Payment</b>
+ <div class="pay"><label><input type="radio" name="pm" value="Cash on delivery" checked> Cash on delivery</label><label><input type="radio" name="pm" value="UPI"> UPI (demo)</label><label><input type="radio" name="pm" value="Card"> Debit / credit card (demo)</label></div>
+ </div>
+ <div><b>Order summary</b><div class="sum" style="margin-top:8px">${cart.map(i=>{const p=P.find(x=>x.id===i.id);return `<div><span>${p.n} (${i.sz}) × ${i.q}</span><span>${inr(p.p*i.q)}</span></div>`}).join("")}<div><span>Delivery</span><span>${t.ship?inr(t.ship):"Free"}</span></div><div class="t"><span>Total</span><span>${inr(t.tot)}</span></div></div>
+ <div class="err" id="ferr" role="alert"></div><button class="btn" data-place>Place order</button>
+ <small style="display:block;margin-top:8px;color:var(--mute)">Demo store. No real payment is taken.</small></div></div>`;
+ open($("modal"));
+}
+function place(){
+ const v=i=>$(i).value.trim(),bad=[];
+ const rules=[["nm",v("nm").length>=3],["ph",/^[6-9]\d{9}$/.test(v("ph"))],["ad",v("ad").length>=8],["ct",v("ct").length>=2],["pn",/^\d{6}$/.test(v("pn"))]];
+ rules.forEach(([i,ok])=>{$(i).classList.toggle("bad",!ok);if(!ok)bad.push(i)});
+ const em=v("em");if(em&&!/^\S+@\S+\.\S+$/.test(em))bad.push("em");
+ if(bad.length){$("ferr").textContent="Please fix the highlighted fields. Mobile must be 10 digits starting with 6 to 9, and pincode must be 6 digits.";return}
+ const t=totals(),pm=document.querySelector('input[name="pm"]:checked').value;
+ const id="VST"+Math.floor(100000+Math.random()*900000);
+ const d=new Date();d.setDate(d.getDate()+4);
+ const dt=d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});
+ $("modal").innerHTML=`<div class="done"><div class="tick">✓</div><h2>Order placed</h2><p>Thank you, ${v("nm")}. We have sent the details to +91 ${v("ph")}.</p>
+ <div class="box"><b>Order ID:</b> ${id}<br><b>Expected delivery:</b> ${dt}<br><b>Payment:</b> ${pm}${pm==="Cash on delivery"?" · Pay "+inr(t.tot)+" on delivery":" · "+inr(t.tot)}<br><b>Delivering to:</b> ${v("nm")}, ${v("ad")}, ${v("ct")}, ${$("st").value} – ${v("pn")}</div>
+ <button class="btn alt" data-close>Continue shopping</button></div>`;
+ cart=[];renderCart();
+}
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t){if(e.target.id==="scrim")closeAll();return}
+ const d=t.dataset;
+ if(d.c){cat=d.c;bar();list()}
+ else if(d.p)detail(+d.p);
+ else if(d.k!==undefined){sel.k=+d.k;document.querySelectorAll(".sw").forEach((b,i)=>b.setAttribute("aria-pressed",i===sel.k))}
+ else if(d.z){sel.sz=d.z;$("perr").textContent="";document.querySelectorAll(".sz").forEach(b=>b.setAttribute("aria-pressed",b.dataset.z===d.z))}
+ else if(d.add!==undefined)addToCart();
+ else if(d.q!==undefined){const i=cart[+d.q];i.q+=+d.d;if(i.q<=0)cart.splice(+d.q,1);renderCart()}
+ else if(d.checkout!==undefined)checkout();
+ else if(d.place!==undefined)place();
+ else if(d.close!==undefined)closeAll();
+ else if(t.id==="openCart"){renderCart();open($("cart"))}
+});
+$("scrim").onclick=closeAll;
+$("q").oninput=list;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+bar();list();renderCart();
+</script>
+</body>
+</html>
